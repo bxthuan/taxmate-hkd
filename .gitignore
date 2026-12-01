@@ -1,0 +1,20 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.next/
+backend/data/legal/raw/
+backend/data/legal/uploads/
+frontend/package-lock.json
+
+# Trang thai do admin tao luc chay (lich su quy tac thue)
+backend/data/tax_rules_history/
+
+# Moi truong ao Python cuc bo (VS Code / Pylance)
+.venv/
+
+# Sao luu du lieu (deploy/backup.sh, sao luu tay)
+backups/
+*.tsbuildinfo

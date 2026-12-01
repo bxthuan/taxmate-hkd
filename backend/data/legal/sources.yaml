@@ -1,0 +1,55 @@
+# Danh muc nguon van ban phap luat (manifest). Quy trinh cap nhat:
+#   1. Them / sua mot muc o day (url file goc, ngay hieu luc, quan he sua doi).
+#   2. docker compose exec api python -m scripts.fetch_legal      # tai PDF goc + OCR -> data/legal/text/<id>.md
+#   3. Nguoi quan tri doc lai file text (doi chieu PDF goc trong data/legal/raw/).
+#   4. docker compose exec api python -m scripts.bootstrap --reset  # xoa index cu, nap lai Qdrant
+# do_tin_cay: A = van ban goc co chu ky so / co quan nha nuoc phat hanh; B = ban sao tu nguon thu ba.
+
+- id: nd-68-2026
+  so_hieu: "68/2026/NĐ-CP"
+  ten: "Nghị định quy định về chính sách thuế và quản lý thuế đối với hộ kinh doanh, cá nhân kinh doanh"
+  loai: "Nghị định"
+  ngay_ban_hanh: 2026-03-05
+  hieu_luc_tu: 2026-03-05
+  hieu_luc_den: null
+  url: "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/3/6/68-2026-nd-cp-05032026-signed-17727673940151875228819.pdf"
+  nguon: "Cổng Thông tin điện tử Chính phủ (bản có chữ ký số)"
+  do_tin_cay: A
+  # NĐ 141/2026 (hieu luc 01/01/2026) sua cum tu "500 trieu dong" thanh "01 ty dong" tai cac dieu sau
+  sua_doi:
+    - dieu: [3, 4, 8, 9, 10, 11, 12, 17, 18]
+      boi: "141/2026/NĐ-CP, Điều 1"
+      noi_dung: "Cụm từ “500 triệu đồng” trong điều này đã được sửa thành “01 tỷ đồng” (hiệu lực từ 01/01/2026). Khoản 5 Điều 8 (hóa đơn điện tử) đã được thay thế."
+
+- id: nd-141-2026
+  so_hieu: "141/2026/NĐ-CP"
+  ten: "Nghị định sửa đổi, bổ sung Nghị định 68/2026/NĐ-CP và Nghị định 320/2025/NĐ-CP"
+  loai: "Nghị định"
+  ngay_ban_hanh: 2026-04-29
+  hieu_luc_tu: 2026-01-01
+  hieu_luc_den: null
+  url: "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/5/4/141-ndcp-signed-1777883675606599215477.pdf"
+  nguon: "Cổng Thông tin điện tử Chính phủ (bản có chữ ký số)"
+  do_tin_cay: A
+
+- id: luat-tncn-vbhn-112-2026
+  so_hieu: "112/VBHN-VPQH (Luật Thuế TNCN 109/2025/QH15 hợp nhất)"
+  ten: "Văn bản hợp nhất Luật Thuế thu nhập cá nhân (Luật 109/2025/QH15 sửa đổi bởi Luật 09/2026/QH16)"
+  loai: "Luật (văn bản hợp nhất)"
+  ngay_ban_hanh: 2026-04-24
+  hieu_luc_tu: 2026-01-01   # thu nhap tu kinh doanh ap dung tu ky tinh thue 2026
+  hieu_luc_den: null
+  url: "https://hrspring.vn/wp-content/uploads/2026/07/Van-ban-hop-nhat-112-VBHN-VPQH.pdf"
+  nguon: "Văn phòng Quốc hội hợp nhất; bản PDF lấy từ website bên thứ ba"
+  do_tin_cay: B
+
+- id: luat-09-2026-de-cuong
+  so_hieu: "Đề cương giới thiệu Luật 09/2026/QH16"
+  ten: "Đề cương giới thiệu Luật sửa đổi Luật Thuế TNCN, GTGT, TNDN, TTĐB (Sở Tư pháp Tuyên Quang)"
+  loai: "Tài liệu phổ biến pháp luật"
+  ngay_ban_hanh: 2026-06-13
+  hieu_luc_tu: 2026-04-24
+  hieu_luc_den: null
+  url: "https://pbgdpl.tuyenquang.gov.vn/Vanban/202661910382_37297.pdf"
+  nguon: "Sở Tư pháp tỉnh Tuyên Quang"
+  do_tin_cay: A

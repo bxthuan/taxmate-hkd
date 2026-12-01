@@ -1,0 +1,36 @@
+# Bo quy tac thue ho kinh doanh, quan ly duoi dang DU LIEU (khong hard-code trong code).
+# Doi chieu TOAN VAN ngay 22/11/2026 (xem data/legal/text/):
+#   - Luat Thue TNCN 109/2025/QH15, ban hop nhat 112/VBHN-VPQH (sua doi boi Luat 09/2026/QH16)
+#   - Nghi dinh 68/2026/ND-CP (05/03/2026) va Nghi dinh 141/2026/ND-CP (ky 29/04/2026, hieu luc 01/01/2026)
+# Lich su: NĐ 68 ban dau ghi nguong 500 trieu; NĐ 141 sua thanh 01 ty VOI HIEU LUC HOI TO tu 01/01/2026,
+# nen ca ky tinh thue 2026 ap dung nguong 01 ty. Khi co van ban moi: them rule set moi, khong sua code.
+# do_tin_cay: A = co trong toan van van ban; B = chua co toan van trong kho.
+
+- id: hkd-2026
+  ten: "Thuế hộ kinh doanh 2026: Luật TNCN 109/2025 (sửa bởi Luật 09/2026), NĐ 68/2026 (sửa bởi NĐ 141/2026)"
+  hieu_luc_tu: 2026-01-01
+  hieu_luc_den: null
+  nguong_mien_thue: 1000000000
+  nguong_bat_buoc_thu_nhap: 3000000000
+  nguong_thanh_toan_khong_tien_mat: 5000000   # chi phi tu muc nay phai tra khong dung tien mat moi duoc tru
+  bac_thue_suat_thu_nhap:
+    - {den: 3000000000, ty_le: 0.15}
+    - {den: 50000000000, ty_le: 0.17}
+    - {den: null, ty_le: 0.20}
+  nhom_nganh:
+    hang_hoa: {ten: "Phân phối, cung cấp hàng hóa", gtgt: 0.01, tncn: 0.005}
+    dich_vu: {ten: "Dịch vụ, xây dựng không bao thầu nguyên vật liệu", gtgt: 0.05, tncn: 0.02}
+    san_xuat_van_tai: {ten: "Sản xuất, vận tải, dịch vụ có gắn với hàng hóa, xây dựng có bao thầu nguyên vật liệu", gtgt: 0.03, tncn: 0.015}
+    khac: {ten: "Hoạt động kinh doanh khác", gtgt: 0.02, tncn: 0.01}
+  can_cu:
+    nguong: {van_ban: "NĐ 68/2026 Điều 3 khoản 1, Điều 4 khoản 1 (sửa bởi NĐ 141/2026 Điều 1, hiệu lực 01/01/2026); Luật TNCN Điều 7 khoản 1 (sửa bởi Luật 09/2026/QH16)", do_tin_cay: A}
+    quyen_chon_phuong_phap: {van_ban: "Luật TNCN Điều 7 khoản 3; NĐ 68/2026 Điều 4 khoản 5", do_tin_cay: A}
+    cong_thuc_ty_le: {van_ban: "Luật TNCN Điều 7 khoản 3 điểm a: doanh thu tính thuế = phần doanh thu vượt ngưỡng", do_tin_cay: A}
+    ty_le_tncn_theo_nganh: {van_ban: "Luật TNCN Điều 7 khoản 3 điểm b-e", do_tin_cay: A}
+    thue_suat_thu_nhap: {van_ban: "Luật TNCN Điều 7 khoản 2", do_tin_cay: A}
+    bat_buoc_tren_3_ty: {van_ban: "NĐ 68/2026 Điều 4 khoản 5 điểm b, d", do_tin_cay: A}
+    on_dinh_2_nam: {van_ban: "NĐ 68/2026 Điều 4 khoản 5 điểm d", do_tin_cay: A}
+    chi_phi_duoc_tru: {van_ban: "NĐ 68/2026 Điều 6 (đủ hóa đơn, chứng từ; thanh toán không dùng tiền mặt nếu từ 5 triệu đồng)", do_tin_cay: A}
+    khai_theo_quy: {van_ban: "NĐ 68/2026 Điều 8 khoản 1, 3 và Điều 10", do_tin_cay: A}
+    gtgt_phuong_phap: {van_ban: "NĐ 68/2026 Điều 3 khoản 2; Luật GTGT (VBHN 12/VBHN-VPQH) Điều 12 khoản 2 điểm c: doanh thu tính thuế là tổng tiền bán hàng", do_tin_cay: A}
+    ty_le_gtgt_theo_nganh: {van_ban: "Luật GTGT (VBHN 12/VBHN-VPQH) Điều 12 khoản 2 điểm b: 1% / 5% / 3% / 2%", do_tin_cay: A}

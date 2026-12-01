@@ -1,0 +1,10 @@
+# HTTPS tu dong (Let's Encrypt). DNS cua APP_DOMAIN va API_DOMAIN phai tro ve may chu.
+{$APP_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy web:3000
+}
+
+{$API_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy api:8000
+}

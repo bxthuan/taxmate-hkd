@@ -1,0 +1,48 @@
+# TaxMate HKD - 4 container:
+#   web (Next.js)  ->  api (FastAPI)  ->  postgres, qdrant
+# Dich vu cloud: OpenRouter (LLM), Langfuse (tracing, tuy chon).
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: taxmate
+      POSTGRES_PASSWORD: taxmate
+      POSTGRES_DB: taxmate
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U taxmate"]
+      interval: 5s
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.0
+    volumes: [qdrant:/qdrant/storage]
+    ports: ["6333:6333"]   # dashboard: http://localhost:6333/dashboard
+
+  api:
+    build: ./backend
+    env_file: .env
+    volumes:
+      - "./backend/data:/app/data"                    # kho van ban + quy tac thue: sua tren may, container thay ngay
+      - "receipts:/app/receipts"                      # file chung tu cua cac ho (moi ho mot thu muc, khong vao git)
+    depends_on:
+      postgres: {condition: service_healthy}
+      qdrant: {condition: service_started}
+    ports: ["8000:8000"]   # API docs: http://localhost:8000/docs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      retries: 10
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    depends_on: [api]
+    ports: ["3000:3000"]
+
+volumes:
+  pgdata:
+  qdrant:
+  receipts:

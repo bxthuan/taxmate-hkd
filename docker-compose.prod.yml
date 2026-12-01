@@ -1,0 +1,46 @@
+# Production: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# Khac ban dev: Caddy lam HTTPS (Let's Encrypt tu dong), khong mo cong postgres/qdrant/api ra ngoai,
+# mat khau DB lay tu .env, tu khoi dong lai khi loi, gioi han log. Xem README muc "Deploy production".
+services:
+  postgres:
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Can POSTGRES_PASSWORD trong .env}
+    restart: unless-stopped
+    logging: &logs {driver: json-file, options: {max-size: "10m", max-file: "5"}}
+
+  qdrant:
+    ports: !reset []
+    restart: unless-stopped
+    logging: *logs
+
+  api:
+    ports: !reset []
+    restart: unless-stopped
+    environment:
+      APP_ENV: production   # bat kiem tra bi mat (JWT_SECRET >= 32 ky tu, khong mac dinh)
+      CORS_ORIGINS: '["https://${APP_DOMAIN:?Can APP_DOMAIN trong .env}"]'
+    logging: *logs
+
+  web:
+    build:
+      args:
+        NEXT_PUBLIC_API_URL: https://${API_DOMAIN:?Can API_DOMAIN trong .env}
+    ports: !reset []
+    restart: unless-stopped
+    logging: *logs
+
+  caddy:
+    image: caddy:2.10-alpine
+    ports: ["80:80", "443:443"]
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN}
+      API_DOMAIN: ${API_DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [web, api]
+    restart: unless-stopped
+    logging: *logs
+
+volumes:
+  caddy_data:
