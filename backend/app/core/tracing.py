@@ -19,9 +19,9 @@ from app.core.config import get_settings
 log = logging.getLogger(__name__)
 # Che so dinh danh khi co tu khoa ngu canh (tranh che nham so tien)
 PII_RULES = [
-    (re.compile(r"((?:mã số thuế|mst)\s*[:\-]?\s*)\d[\d\s.\-]{8,14}\d", re.I), r"[MST]"),
-    (re.compile(r"((?:cccd|căn cước|cmnd)\s*(?:số)?\s*[:\-]?\s*)\d{9,12}", re.I), r"[CCCD]"),
-    (re.compile(r"((?:sđt|số điện thoại|điện thoại)\s*[:\-]?\s*)(?:\+84|0)\d[\d\s.]{7,11}\d", re.I), r"[SĐT]"),
+    (re.compile(r"((?:mã số thuế|mst)\s*[:\-]?\s*)\d[\d\s.\-]{8,14}\d", re.I), r"\1[MST]"),
+    (re.compile(r"((?:cccd|căn cước|cmnd)\s*(?:số)?\s*[:\-]?\s*)\d{9,12}", re.I), r"\1[CCCD]"),
+    (re.compile(r"((?:sđt|số điện thoại|điện thoại)\s*[:\-]?\s*)(?:\+84|0)\d[\d\s.]{7,11}\d", re.I), r"\1[SĐT]"),
     (re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"), "[EMAIL]"),
 ]
 
