@@ -22,7 +22,7 @@ docker compose exec api python -m scripts.bootstrap   # nạp kho văn bản và
 
 Kiểm thử:
 ```bash
-docker compose exec api python -m pytest -q          # unit test: tính thuế (ca biên 1 tỷ / 3 tỷ / 50 tỷ), guardrails, pipeline văn bản
+docker compose exec api python -m pytest -q          # unit test: tính thuế (ca biên 1 tỷ / 3 tỷ / 50 tỷ), pipeline văn bản
 docker compose exec api ruff check app scripts tests
 ```
 
@@ -99,12 +99,11 @@ backend/
   app/
     main.py              Tạo FastAPI app, lifespan
     container.py         Composition root: tạo và nối các phụ thuộc một lần
-    core/                config (env), security (JWT, Argon2), errors (problem+json)
+    core/                config (env), security (JWT, Argon2), errors (problem+json), tracing (Langfuse, che PII)
     db/                  ORM models, session / unit of work
     repositories/        Truy cập DB (mọi truy vấn lọc theo household_id)
     domain/tax/          Nghiệp vụ thuế thuần: rules (theo ngày), methods (Strategy), calculator (Facade)
     services/            ledger, retrieval (RAG), ocr, auth, llm (OpenRouter adapter), legal_docs
-    guardrails/guards.py Các guard (Chain of Responsibility); che PII cho trace Langfuse
     api/                 deps, schemas (Pydantic), routes (auth, household, legal, admin)
   data/                  tax_rules.yaml, legal/*.md
   scripts/               bootstrap.py (nạp văn bản + dữ liệu demo), reset_demo.py, fetch_legal.py
@@ -122,13 +121,12 @@ frontend/
 |---|---|---|
 | **S**ingle responsibility | Mỗi lớp một việc: `LedgerRepository` chỉ truy vấn, `TaxCalculator` chỉ tính | Dễ đọc, dễ test |
 | **O**pen/closed + **Strategy** | `domain/tax/methods.py`: `RevenueRateMethod`, `IncomeMethod` | Thêm phương pháp tính = thêm class |
-| **L**iskov | Mọi `PitMethod`, mọi `Guard` thay thế nhau được | Calculator, GuardChain không cần biết lớp cụ thể |
+| **L**iskov | Mọi `PitMethod` thay thế nhau được | Calculator không cần biết lớp cụ thể |
 | **D**ependency inversion + **DI container** | `container.py`, `api/deps.py` | Thay DB/model/vector store không sửa nghiệp vụ |
 | **Repository** + **Unit of Work** | `repositories/repos.py`, `db/session.py` | Tách SQL khỏi nghiệp vụ, commit/rollback một chỗ |
 | **Facade** | `TaxCalculator`, `LedgerService` | Một điểm vào cho phép tính thuế |
 | **Adapter** | `OpenRouterClient`, `LegalRetriever` | Bọc dịch vụ ngoài sau interface của mình |
 | **Factory** | `LLMFactory.chat(role)` | Xin model theo vai trò, đổi model qua `.env` |
-| **Chain of Responsibility** | `guardrails/guards.py` | Ghép guard theo lớp |
 | **Graceful degradation** | Rerank lỗi → giữ RRF; Langfuse lỗi → vẫn chạy | Lỗi phụ không làm hỏng luồng chính |
 | 12-factor config | `core/config.py`, `.env` | Cùng image chạy dev/staging/prod |
 

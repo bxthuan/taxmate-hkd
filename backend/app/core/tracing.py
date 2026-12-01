@@ -8,16 +8,28 @@ tracing KHONG BAO GIO duoc lam hong luong chinh.
         sp.update(output={"top": ids})
 """
 import logging
+import re
 from collections.abc import Iterator
 from contextlib import contextmanager, suppress
 from functools import lru_cache
 from typing import Any
 
 from app.core.config import get_settings
-from app.guardrails.guards import PiiMaskGuard
 
 log = logging.getLogger(__name__)
-_masker = PiiMaskGuard()
+# Che so dinh danh khi co tu khoa ngu canh (tranh che nham so tien)
+PII_RULES = [
+    (re.compile(r"((?:mã số thuế|mst)\s*[:\-]?\s*)\d[\d\s.\-]{8,14}\d", re.I), r"[MST]"),
+    (re.compile(r"((?:cccd|căn cước|cmnd)\s*(?:số)?\s*[:\-]?\s*)\d{9,12}", re.I), r"[CCCD]"),
+    (re.compile(r"((?:sđt|số điện thoại|điện thoại)\s*[:\-]?\s*)(?:\+84|0)\d[\d\s.]{7,11}\d", re.I), r"[SĐT]"),
+    (re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"), "[EMAIL]"),
+]
+
+
+def mask_pii(text: str) -> str:
+    for pattern, repl in PII_RULES:
+        text = pattern.sub(repl, text)
+    return text
 
 
 class _NoopSpan:
@@ -44,7 +56,7 @@ class _SafeSpan:
 
 def _mask(data, **_):
     if isinstance(data, str):
-        return _masker.check(data).text
+        return mask_pii(data)
     if isinstance(data, dict):
         return {k: _mask(v) for k, v in data.items()}
     if isinstance(data, list):
